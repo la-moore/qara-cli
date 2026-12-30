@@ -21,6 +21,7 @@ jobs:
       - run: npm run release
         env:
           QARA_RELEASE_KEY: ${{ secrets.QARA_RELEASE_KEY }}
-      - run: gh release create "$GITHUB_REF_NAME" dist/release/* --title "Qara CLI ${GITHUB_REF_NAME#v}" --notes "Installation: https://qara.la-moore.ru" --latest
+      - run: >-
+          gh release create "$GITHUB_REF_NAME" dist/release/* --title "Qara CLI ${GITHUB_REF_NAME#v}" --notes "Installation: https://qara.la-moore.ru" --latest
         env:
           GH_TOKEN: ${{ github.token }}
