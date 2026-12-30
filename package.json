@@ -1,0 +1,26 @@
+{
+  "name": "qara-cli",
+  "version": "0.1.0",
+  "description": "Links AI agents on this computer to Qara CAD open in the browser.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "node src/cli.ts serve --site http://localhost:5173",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "sync": "cp ../qara-cad/src/agent/protocol.ts ../qara-cad/src/agent/tools.ts ../qara-cad/src/agent/AgentLink.ts src/shared/",
+    "build": "node build.mjs",
+    "release": "node release.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

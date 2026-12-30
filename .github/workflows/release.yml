@@ -1,0 +1,26 @@
+# Releases the program: the tag `v<version of package.json>`. The installers and the updates take the files without a sign-in,
+# so this repository must be public. Secret: QARA_RELEASE_KEY (see release.mjs).
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.5.0 }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run release
+        env:
+          QARA_RELEASE_KEY: ${{ secrets.QARA_RELEASE_KEY }}
+      - run: gh release create "$GITHUB_REF_NAME" dist/release/* --title "Qara CLI ${GITHUB_REF_NAME#v}" --notes "Installation: https://qara.la-moore.ru" --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
