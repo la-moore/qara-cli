@@ -17,7 +17,10 @@ export function build(target) {
   // the program must not take settings from the folder it is started in
   execFileSync(BUN, ['build', '--compile', '--minify', '--no-compile-autoload-dotenv', '--no-compile-autoload-bunfig', `--target=${TARGETS[target]}`, at('src/cli.ts'), '--outfile', out], { stdio: 'inherit' })
   // without a signature, if only one of its own, macOS does not start a program
-  if (target.startsWith('darwin') && process.platform === 'darwin') execFileSync('codesign', ['-f', '-s', '-', out], { stdio: 'inherit' })
+  if (target.startsWith('darwin')) {
+    const [sign, ...args] = process.platform === 'darwin' ? ['codesign', '-f', '-s', '-'] : ['rcodesign', 'sign']
+    execFileSync(sign, [...args, out], { stdio: 'inherit' })
+  }
   return out
 }
 

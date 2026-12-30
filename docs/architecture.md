@@ -56,6 +56,6 @@ Once, before the first release:
 1. Make the public repository.
 2. `npm run release -- --new-key`: the public key goes into `PUBLIC_KEY` in `src/update.ts`, the private one into the secret `QARA_RELEASE_KEY`. Keep a copy of it outside GitHub: without it the installed programs take no update any more.
 
-A release: raise `version` in `package.json` and push the tag `v<version>` (`.github/workflows/release.yml`). Release it before a site with a new `PROTOCOL`. The programs have no signature of Apple or Microsoft.
+A release: raise `version` in `package.json` and push the tag `v<version>` (`.github/workflows/release.yml`). Release it before a site with a new `PROTOCOL`. It runs on Linux, where `rcodesign` signs the programs for macOS without a certificate; try one on a Mac after a release. The programs have no signature of Apple or Microsoft.
 
 The address of the public site is in `SITES` (`shared/protocol.ts`); if it moves, change it in the editor, sync and release the program first.
